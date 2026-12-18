@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.ArrayAdapter;
@@ -11,7 +12,6 @@ import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.TextView;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import ru.coursework.library.data.Book;
@@ -56,28 +56,34 @@ public class MainActivity extends Activity {
 
     private void load(String query) {
         submittedQuery = query;
-        status.setVisibility(View.VISIBLE);
-        status.setText(R.string.loading);
+        status.setVisibility(View.GONE);
+        findViewById(R.id.empty).setVisibility(View.GONE);
+        findViewById(R.id.loading).setVisibility(View.VISIBLE);
         list.setVisibility(View.GONE);
         library.search(query, this::show);
     }
 
     private void show(List<Book> books, Library.Error error) {
+        findViewById(R.id.loading).setVisibility(View.GONE);
         boolean empty = books == null || books.isEmpty();
         if (error != null) {
+            status.setVisibility(View.VISIBLE);
             status.setText(BookText.error(this, error, !empty));
         } else if (empty) {
-            status.setText(R.string.empty);
-        } else {
-            status.setVisibility(View.GONE);
+            findViewById(R.id.empty).setVisibility(View.VISIBLE);
         }
         if (empty) return;
 
-        List<String> rows = new ArrayList<>();
-        for (Book book : books) {
-            rows.add(getString(R.string.book, book.title, BookText.authors(this, book)));
-        }
-        list.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, rows));
+        list.setAdapter(new ArrayAdapter<Book>(this, R.layout.book_row, books) {
+            @Override
+            public View getView(int position, View row, ViewGroup parent) {
+                if (row == null) {
+                    row = getLayoutInflater().inflate(R.layout.book_row, parent, false);
+                }
+                BookView.bind(row, getItem(position));
+                return row;
+            }
+        });
         list.setOnItemClickListener((parent, view, position, id) ->
                 startActivity(new Intent(this, DetailActivity.class)
                         .putExtra(DetailActivity.ID, books.get(position).id)));

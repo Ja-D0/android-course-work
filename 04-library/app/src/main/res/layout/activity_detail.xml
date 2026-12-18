@@ -3,12 +3,66 @@
     android:layout_height="match_parent"
     android:fitsSystemWindows="true">
 
-    <TextView
-        android:id="@+id/card"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:accessibilityLiveRegion="polite"
-        android:padding="24dp"
-        android:text="@string/loading"
-        android:textAppearance="?android:attr/textAppearanceLarge"/>
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="24dp">
+
+        <TextView style="@style/PageTitle" android:text="@string/details"/>
+
+        <include layout="@layout/loading"/>
+        <TextView android:id="@+id/status" style="@style/Notice"/>
+
+        <LinearLayout
+            android:id="@+id/card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/cover"
+                android:layout_width="151dp"
+                android:layout_height="211dp"
+                android:layout_marginTop="30dp"
+                android:layout_marginBottom="32dp"
+                android:importantForAccessibility="no"/>
+
+            <TextView
+                android:id="@+id/title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="serif"
+                android:gravity="center"
+                android:textSize="26sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/authors"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="32dp"
+                android:gravity="center"
+                android:textColor="?android:attr/textColorSecondary"
+                android:textSize="17sp"/>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E9E1E4"/>
+            <LinearLayout style="@style/BookStat">
+                <TextView style="@style/StatLabel" android:text="@string/catalog_number"/>
+                <TextView android:id="@+id/number" style="@style/StatValue"/>
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E9E1E4"/>
+            <LinearLayout style="@style/BookStat">
+                <TextView style="@style/StatLabel" android:text="@string/downloads"/>
+                <TextView android:id="@+id/downloads" style="@style/StatValue"/>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
 </ScrollView>

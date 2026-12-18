@@ -12,7 +12,8 @@
     <string name="invalid">Некорректные данные книги.</string>
     <string name="cached">%1$s Показаны сохранённые данные.</string>
     <string name="no_cache">%1$s Сохранённых данных нет.</string>
-    <string name="book">%1$s\n%2$s</string>
-    <string name="card">%1$s\n\n%2$s\n\nНомер в каталоге: %3$d\nСкачиваний: %4$d</string>
     <string name="unknown">Автор неизвестен</string>
+    <string name="catalog_number">Номер в каталоге:</string>
+    <string name="downloads">Скачиваний:</string>
+    <string name="number">%1$d</string>
 </resources>

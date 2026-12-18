@@ -3,11 +3,15 @@
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:paddingStart="17dp"
+    android:paddingEnd="17dp">
+
+    <TextView style="@style/PageTitle" android:text="@string/app_name"/>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="18dp"
         android:orientation="horizontal">
 
         <EditText
@@ -15,29 +19,56 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:background="@drawable/field"
+            android:drawableStart="@drawable/ic_search"
+            android:drawablePadding="8dp"
+            android:padding="12dp"
+            android:textSize="15sp"
             android:hint="@string/query"
+            android:textColorHint="#635867"
             android:importantForAutofill="no"
             android:imeOptions="actionSearch"
             android:inputType="text"
-            android:minHeight="48dp"/>
+            android:minHeight="50dp"/>
 
         <Button
             android:id="@+id/search"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="9dp"
+            android:background="@drawable/search_button"
+            android:minHeight="50dp"
+            android:padding="12dp"
+            android:stateListAnimator="@null"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
             android:text="@string/search"/>
     </LinearLayout>
 
+    <TextView android:id="@+id/status" style="@style/Notice"/>
+
+    <include layout="@layout/loading"/>
+
     <TextView
-        android:id="@+id/status"
+        android:id="@+id/empty"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="48dp"
         android:accessibilityLiveRegion="polite"
-        android:padding="8dp"
-        android:text="@string/loading"/>
+        android:drawableTop="@drawable/empty_search"
+        android:drawablePadding="16dp"
+        android:gravity="center"
+        android:text="@string/empty"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:visibility="gone"/>
 
     <ListView
         android:id="@+id/books"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
+        android:layout_height="match_parent"
+        android:divider="#EBE4E6"
+        android:dividerHeight="1dp"/>
 </LinearLayout>
