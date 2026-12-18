@@ -84,4 +84,8 @@ adb shell am start -W -n ru.coursework.counter/.MainActivity
 
 [Личная библиотека](final-project/README.md) — самостоятельное приложение `:personal-library`. Каталог загружается из Gutendex. Избранные книги и последняя успешная выдача доступны без сети. Имя читателя сохраняется между запусками.
 
+| Каталог | Карточка книги | Избранное |
+|:---:|:---:|:---:|
+| [![Каталог](docs/screenshots/personal-catalog.png)](docs/screenshots/personal-catalog.png) | [![Карточка книги](docs/screenshots/personal-detail.png)](docs/screenshots/personal-detail.png) | [![Избранное](docs/screenshots/personal-favorites.png)](docs/screenshots/personal-favorites.png) |
+
 [Задание](https://github.com/akozadaev/java_course/blob/main/Java_mobile/presentations/final-assessment.md) · [Реализация и проверки](final-project/COMPLETED_WORK.md) · [Перед сдачей](final-project/NEED_CHEEK.md) · [Подготовка к защите](final-project/INFO_FOR_EXAM.md)
