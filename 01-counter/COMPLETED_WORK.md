@@ -23,7 +23,7 @@ XML в app/src/main/res/layout задаёт прокручиваемую кол�
 | Ошибочные значения | Нет свободного ввода, исключено переполнение | Counter, increment | Проверить создание с −1 и прибавление к Integer.MAX_VALUE | Пройдено на JVM |
 | Объяснение решения | Разбор событий и изменения границы | INFO_FOR_EXAM.md | Показать, как изменить порог | На защите |
 
-assembleDebug и lintDebug успешны. Lint сообщает OldTargetApi и MissingApplicationIcon.
+assembleDebug и lintDebug успешны. Lint сообщает только OldTargetApi для SDK 35.
 Задача testDebugUnitTest вернула NO-SOURCE. Дополнительно временный Java-тест с assert
 проверил отрицательное начальное значение, диапазон 0–11, обратный переход и верхнюю границу int.
 На AVD выполнены установка через adb, запуск и проверка отображаемых значений через UI Automator.
