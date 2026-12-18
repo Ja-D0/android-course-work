@@ -9,6 +9,7 @@
         android:padding="16dp">
 
         <EditText
+            style="@style/EditorField"
             android:id="@+id/title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -18,12 +19,15 @@
             android:minHeight="48dp" />
 
         <EditText
+            style="@style/EditorField"
             android:id="@+id/body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/body"
             android:importantForAutofill="no"
             android:inputType="textCapSentences|textMultiLine"
-            android:minHeight="48dp" />
+            android:gravity="top|start"
+            android:layout_marginTop="12dp"
+            android:minHeight="125dp" />
     </LinearLayout>
 </ScrollView>
