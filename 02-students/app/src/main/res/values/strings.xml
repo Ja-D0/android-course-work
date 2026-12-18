@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Список студентов</string>
+    <string name="select_prompt">Выберите студента</string>
+    <string name="selected">Выбран студент — %1$s</string>
+    <string name="row">%1$s\n%2$s</string>
+    <string name="details">Группа — %1$s\nЭлектронная почта — %2$s\nСредний балл — %3$.1f</string>
+    <string name="select">Выбрать</string>
+</resources>
