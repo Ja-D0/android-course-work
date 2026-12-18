@@ -14,15 +14,13 @@ public class MainActivity extends ComponentActivity {
     private static final String KEY_SELECTION = "selection";
     private String selectedName;
     private TextView selection;
+    private StudentAdapter adapter;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         setContentView(R.layout.activity_main);
         selection = findViewById(R.id.selection);
-        if (state != null) {
-            showSelection(state.getString(KEY_SELECTION));
-        }
 
         ActivityResultLauncher<Intent> details = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(), result -> {
@@ -34,13 +32,22 @@ public class MainActivity extends ComponentActivity {
 
         RecyclerView list = findViewById(R.id.students);
         list.setLayoutManager(new LinearLayoutManager(this));
-        list.setAdapter(new StudentAdapter(Student.samples(),
-                student -> details.launch(DetailActivity.intent(this, student))));
+        adapter = new StudentAdapter(Student.samples(),
+                student -> details.launch(DetailActivity.intent(this, student)));
+        list.setAdapter(adapter);
+        if (state != null) {
+            showSelection(state.getString(KEY_SELECTION));
+        }
     }
 
     private void showSelection(String name) {
         if (name != null && !name.trim().isEmpty()) {
             selectedName = name;
+            adapter.highlightSelection(name);
+            selection.setBackgroundResource(R.drawable.badge);
+            selection.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_check, 0, 0, 0);
+            selection.setTextColor(getColor(R.color.blue));
+            selection.setTextSize(17);
             selection.setText(getString(R.string.selected, name));
         }
     }

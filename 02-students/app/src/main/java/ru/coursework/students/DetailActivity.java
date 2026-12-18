@@ -34,9 +34,15 @@ public class DetailActivity extends Activity {
 
         setContentView(R.layout.activity_detail);
         TextView title = findViewById(R.id.name);
-        TextView details = findViewById(R.id.details);
+        TextView avatar = findViewById(R.id.initials);
+        TextView groupView = findViewById(R.id.group);
+        TextView emailView = findViewById(R.id.email);
+        TextView gradeView = findViewById(R.id.grade);
+        avatar.setText(StudentAdapter.initials(name));
         title.setText(name);
-        details.setText(getString(R.string.details, group, email, data.getDoubleExtra(EXTRA_GRADE, 0)));
+        groupView.setText(group);
+        emailView.setText(email);
+        gradeView.setText(getString(R.string.grade_value, data.getDoubleExtra(EXTRA_GRADE, 0)));
         findViewById(R.id.select).setOnClickListener(view -> {
             setResult(RESULT_OK, new Intent().putExtra(EXTRA_NAME, name));
             finish();

@@ -1,0 +1,13 @@
+<resources>
+    <color name="ink">#1B2435</color>
+    <color name="blue">#225BBE</color>
+    <color name="secondary">#546178</color>
+    <color name="divider">#E8ECF1</color>
+    <color name="peach">#FCE9D9</color>
+    <color name="orange">#93431C</color>
+    <color name="sky">#DFEDFF</color>
+    <color name="purple">#5B4499</color>
+    <color name="lilac">#E5E2FA</color>
+    <color name="mint">#DCF3EA</color>
+    <color name="green">#176454</color>
+</resources>
