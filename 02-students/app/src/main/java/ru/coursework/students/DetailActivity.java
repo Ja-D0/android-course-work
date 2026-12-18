@@ -6,6 +6,8 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.TextView;
 
+import java.util.Locale;
+
 public class DetailActivity extends Activity {
     static final String EXTRA_NAME = "name";
     private static final String EXTRA_GROUP = "group";
@@ -42,7 +44,8 @@ public class DetailActivity extends Activity {
         title.setText(name);
         groupView.setText(group);
         emailView.setText(email);
-        gradeView.setText(getString(R.string.grade_value, data.getDoubleExtra(EXTRA_GRADE, 0)));
+        double grade = data.getDoubleExtra(EXTRA_GRADE, 0);
+        gradeView.setText(String.format(Locale.forLanguageTag("ru-RU"), getString(R.string.grade_value), grade));
         findViewById(R.id.select).setOnClickListener(view -> {
             setResult(RESULT_OK, new Intent().putExtra(EXTRA_NAME, name));
             finish();
