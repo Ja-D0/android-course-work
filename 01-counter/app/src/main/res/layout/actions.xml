@@ -1,0 +1,19 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_horizontal">
+    <Button
+        android:id="@+id/increment"
+        style="@style/Action"
+        android:drawableStart="@drawable/ic_plus"
+        android:text="@string/increment" />
+    <Button
+        android:id="@+id/decrement"
+        style="@style/Action"
+        android:drawableStart="@drawable/ic_minus"
+        android:text="@string/decrement"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/secondary"
+        android:textColor="@color/accent" />
+</LinearLayout>
