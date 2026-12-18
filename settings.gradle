@@ -23,3 +23,5 @@ include ':students'
 project(':students').projectDir = file('02-students/app')
 include ':notes'
 project(':notes').projectDir = file('03-notes/app')
+include ':library'
+project(':library').projectDir = file('04-library/app')
