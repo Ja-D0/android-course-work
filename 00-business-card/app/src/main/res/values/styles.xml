@@ -1,8 +1,9 @@
 <resources>
     <style name="Theme.StudentBusinessCard" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/page_background</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:statusBarColor">@color/page_background</item>
-        <item name="android:navigationBarColor">@color/page_background</item>
+        <item name="android:navigationBarColor">@color/text_primary</item>
         <item name="android:colorAccent">@color/accent</item>
     </style>
 </resources>
