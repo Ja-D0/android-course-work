@@ -14,11 +14,12 @@ dependencyResolutionManagement {
     }
 }
 
-include ':counter'
-project(':counter').projectDir = file('01-counter/app')
-
 rootProject.name = 'android-course-work'
-include ':students'
-project(':students').projectDir = file('02-students/app')
 include ':business-card'
 project(':business-card').projectDir = file('00-business-card/app')
+include ':counter'
+project(':counter').projectDir = file('01-counter/app')
+include ':students'
+project(':students').projectDir = file('02-students/app')
+include ':notes'
+project(':notes').projectDir = file('03-notes/app')
