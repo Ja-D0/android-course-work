@@ -35,7 +35,6 @@ public class MainActivity extends Activity {
         String number = String.valueOf(counter.value());
         Counter.Status status = counter.status();
         countView.setText(number);
-        // Keep longer numbers inside the circle without changing the displayed value.
         countView.setTextSize(TypedValue.COMPLEX_UNIT_PX,
                 getResources().getDimension(R.dimen.disc) * 0.9f / Math.max(2.5f, number.length()));
         countView.setBackgroundResource(switch (status) {
