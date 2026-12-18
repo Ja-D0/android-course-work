@@ -1,6 +1,6 @@
 # Android-приложения на Java
 
-Пять самостоятельных приложений в одном Gradle-проекте. В лабораторных работах используются Java 17 и XML-разметка. Все приложения можно установить на одно устройство.
+Пять лабораторных работ и [итоговый проект «Личная библиотека»](final-project/README.md) в одном Gradle-проекте. В лабораторных работах используются Java 17 и XML-разметка. Все приложения можно установить на одно устройство.
 
 | Визитка | Счётчик | Студенты | Заметки | Библиотека |
 |:---:|:---:|:---:|:---:|:---:|
@@ -8,7 +8,7 @@
 
 ## Лабораторные работы
 
-В ветке `main` собраны все работы. Для каждой лекции из [банка заданий](https://github.com/akozadaev/java_course/blob/main/Java_mobile/assignments/README.md) выполнен рекомендованный вариант № 1. Нумерация лекций начинается с нуля, лабораторных — с единицы.
+Для каждой лекции из [банка заданий](https://github.com/akozadaev/java_course/blob/main/Java_mobile/assignments/README.md) выполнен рекомендованный вариант № 1. Нумерация лекций начинается с нуля, лабораторных — с единицы.
 
 | № | Приложение | Что можно проверить | Модуль Gradle | Ветка |
 |---|---|---|---|---|
@@ -80,4 +80,12 @@ adb shell am start -W -n ru.coursework.counter/.MainActivity
 
 В модулях нет исходников автоматических тестов. Задача `testDebugUnitTest` возвращает `NO-SOURCE`. Для проверки поведения используйте сценарии из `COMPLETED_WORK.md` на эмуляторе или устройстве.
 
-[Итоговый проект «Личная библиотека»](https://github.com/akozadaev/java_course/blob/main/Java_mobile/presentations/final-assessment.md) — отдельное задание курса. В этом репозитории реализованы пять лабораторных работ.
+## Итоговый проект
+
+[Личная библиотека](final-project/README.md) — самостоятельное приложение `:personal-library`. Каталог загружается из Gutendex. Избранные книги и последняя успешная выдача доступны без сети. Имя читателя сохраняется между запусками.
+
+| Каталог | Карточка книги | Избранное |
+|:---:|:---:|:---:|
+| [![Каталог](docs/screenshots/personal-catalog.png)](docs/screenshots/personal-catalog.png) | [![Карточка книги](docs/screenshots/personal-detail.png)](docs/screenshots/personal-detail.png) | [![Избранное](docs/screenshots/personal-favorites.png)](docs/screenshots/personal-favorites.png) |
+
+[Задание](https://github.com/akozadaev/java_course/blob/main/Java_mobile/presentations/final-assessment.md) · [Реализация и проверки](final-project/COMPLETED_WORK.md) · [Перед сдачей](final-project/NEED_CHEEK.md) · [Подготовка к защите](final-project/INFO_FOR_EXAM.md)

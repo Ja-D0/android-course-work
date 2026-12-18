@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">Личная библиотека</string>
+    <string name="catalog">Каталог</string>
+    <string name="favorites">Избранное</string>
+    <string name="reader_name">Имя читателя</string>
+    <string name="enter_name">Указать имя</string>
+    <string name="hello">Здравствуйте, %1$s!</string>
+    <string name="save">Сохранить</string>
+    <string name="cancel">Отмена</string>
+    <string name="unknown_author">Автор не указан</string>
+    <string name="downloads">Скачиваний в проекте «Гутенберг» — %1$d</string>
+    <string name="add">В избранное</string>
+    <string name="remove">Убрать из избранного</string>
+    <string name="back">Назад</string>
+    <string name="loading">Загружаем книги…</string>
+    <string name="no_favorites">Здесь появятся книги, которые вы добавите в избранное из карточки.</string>
+    <string name="no_books">В каталоге пока нет книг.</string>
+    <string name="network_error">Не удалось подключиться к библиотеке.</string>
+    <string name="server_error">Сервер отклонил запрос.</string>
+    <string name="format_error">Не удалось прочитать ответ сервера.</string>
+    <string name="storage_error">Ошибка локального хранилища.</string>
+    <string name="cached">%1$s Показана сохранённая копия.</string>
+    <string name="retry">Повторить</string>
+</resources>
