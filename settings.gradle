@@ -14,6 +14,9 @@ dependencyResolutionManagement {
     }
 }
 
+include ':counter'
+project(':counter').projectDir = file('01-counter/app')
+
 rootProject.name = 'android-course-work'
 include ':business-card'
 project(':business-card').projectDir = file('00-business-card/app')
