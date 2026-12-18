@@ -81,23 +81,43 @@ public final class Library {
 
     private <T> void start(Call<?> call, Callback<T> callback, Load<T> load,
                            Cached<T> fallback) {
-        if (current != null) current.cancel();
+        if (current != null) {
+            current.cancel();
+        }
         current = call;
+
         worker.execute(() -> {
             try {
-                try {
-                    deliver(call, callback, load.run(), null);
-                } catch (IOException | HttpException | JsonParseException e) {
-                    if (call.isCanceled()) return;
-                    Error error = e instanceof HttpException ? Error.HTTP
-                            : e instanceof IOException ? Error.NETWORK : Error.DATA;
-                    deliver(call, callback, fallback.call(), error);
-                }
+                loadWithFallback(call, callback, load, fallback);
             } catch (SQLiteException e) {
                 Log.e("Library", "Cannot access local books", e);
                 deliver(call, callback, null, Error.STORAGE);
             }
         });
+    }
+
+    private <T> void loadWithFallback(Call<?> call, Callback<T> callback,
+                                      Load<T> load, Cached<T> fallback) {
+        try {
+            deliver(call, callback, load.run(), null);
+        } catch (IOException | HttpException | JsonParseException e) {
+            if (call.isCanceled()) {
+                return;
+            }
+
+            Error error = classifyError(e);
+            deliver(call, callback, fallback.call(), error);
+        }
+    }
+
+    private static Error classifyError(Exception exception) {
+        if (exception instanceof HttpException) {
+            return Error.HTTP;
+        }
+        if (exception instanceof IOException) {
+            return Error.NETWORK;
+        }
+        return Error.DATA;
     }
 
     private <T> void deliver(Call<?> call, Callback<T> callback, T value, Error error) {
