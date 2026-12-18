@@ -28,7 +28,7 @@
 | Данные после перезапуска | Файловая база notes.db | NotesDatabase.getInstance | Шаг 3 | Проверено на API 26 |
 | Сортировка применяется и сохраняется | ORDER BY и разворот копии по флагу из настроек | NoteDao.observeAll, NoteStore.setNewestFirst, MainActivity.render | Шаги 2–3 | Проверено на API 26 |
 | Фоновые запросы, singleton, exportSchema=false | Room LiveData, один исполнитель записи с shutdown при уничтожении экрана | NotesDatabase, NoteStore.write, MainActivity.onDestroy | Проверить аннотацию и вызовы DAO | Проверено по коду |
-| Ошибочные входы и устойчивость | Пустое состояние, проверка заголовка, сохранение формы, отмена | MainActivity.openEditor, onSaveInstanceState | Шаги 1, 4, 5 | Проверено на API 26 |
+| Ошибочные входы и устойчивость | Пустое состояние, проверка заголовка, сохранение формы, отмена | MainActivity.openEditor, saveNote, onSaveInstanceState | Шаги 1, 4, 5 | Проверено на API 26 |
 | README и воспроизводимый запуск без IDE | Версии, команды сборки, проверок и запуска | README.md | Выполнить команды из корня | Документировано |
 | Объяснение решения и изменение правила | Разбор потока данных и пример обязательного текста | INFO_FOR_EXAM.md | Объяснить изменение проверки | На защите |
 
