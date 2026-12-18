@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Заметки</string>
+    <string name="empty">Пока нет заметок</string>
+    <string name="newest_first">Сначала новые</string>
+    <string name="add">Добавить заметку</string>
+    <string name="edit">Изменить заметку</string>
+    <string name="title">Заголовок</string>
+    <string name="body">Текст заметки</string>
+    <string name="save">Сохранить</string>
+    <string name="delete">Удалить</string>
+    <string name="required">Введите заголовок</string>
+    <string name="write_failed">Не удалось записать изменения</string>
+    <string name="created">Создана %1$s</string>
+</resources>
