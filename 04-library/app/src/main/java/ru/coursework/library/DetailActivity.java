@@ -2,6 +2,7 @@ package ru.coursework.library;
 
 import android.app.Activity;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.TextView;
 
 import ru.coursework.library.data.Book;
@@ -15,26 +16,37 @@ public class DetailActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         setContentView(R.layout.activity_detail);
-        TextView card = findViewById(R.id.card);
         int id = getIntent().getIntExtra(ID, 0);
         if (id <= 0) {
-            card.setText(R.string.invalid);
+            showWarning(getString(R.string.invalid));
             return;
         }
 
         library = new Library(this);
-        library.detail(id, (book, error) -> card.setText(formatCard(book, error)));
+        library.detail(id, this::showBook);
     }
 
-    private String formatCard(Book book, Library.Error error) {
-        String warning = error == null ? "" : BookText.error(this, error, book != null);
-        if (book == null) {
-            return warning;
-        }
+    private void showWarning(String message) {
+        findViewById(R.id.loading).setVisibility(View.GONE);
+        TextView status = findViewById(R.id.status);
+        status.setText(message);
+        status.setVisibility(View.VISIBLE);
+    }
 
-        String details = getString(R.string.card, book.title, BookText.authors(this, book),
-                book.id, book.downloads);
-        return warning.isEmpty() ? details : warning + "\n\n" + details;
+    private void showBook(Book book, Library.Error error) {
+        if (error != null) {
+            showWarning(BookText.error(this, error, book != null));
+        }
+        if (book == null) return;
+
+        findViewById(R.id.loading).setVisibility(View.GONE);
+        View card = findViewById(R.id.card);
+        BookView.bind(card, book);
+        TextView number = findViewById(R.id.number);
+        TextView downloads = findViewById(R.id.downloads);
+        number.setText(getString(R.string.number, book.id));
+        downloads.setText(getString(R.string.number, book.downloads));
+        card.setVisibility(View.VISIBLE);
     }
 
     @Override
