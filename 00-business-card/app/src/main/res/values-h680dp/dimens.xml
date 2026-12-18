@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="header_height">212dp</dimen>
+    <dimen name="scene_height">164dp</dimen>
+</resources>

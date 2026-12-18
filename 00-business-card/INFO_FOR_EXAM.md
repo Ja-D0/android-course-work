@@ -10,7 +10,7 @@
 2. Система создаёт экземпляр и вызывает onCreate в java/ru/coursework/businesscard/MainActivity.java.
    super.onCreate выполняет системную инициализацию. setContentView строит дерево View
    из res/layout/activity_main.xml. До этого вызова искать кнопку в разметке рано.
-3. ScrollView содержит один вертикальный LinearLayout. TextView получают строки по ссылкам
+3. Внутри ScrollView расположен LinearLayout. В портретной ориентации блоки идут друг под другом, в альбомной — рядом. TextView получают строки по ссылкам
    на res/values/strings.xml. Класс R содержит числовые идентификаторы, которые выдаёт сборка.
 4. findViewById находит greetingButton. Слушатель выполняется при нажатии в главном потоке.
    Toast.makeText получает контекст Activity, идентификатор строки и длительность.
