@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.widget.TextView;
 
+import ru.coursework.library.data.Book;
 import ru.coursework.library.data.Library;
 
 public class DetailActivity extends Activity {
@@ -20,16 +21,20 @@ public class DetailActivity extends Activity {
             card.setText(R.string.invalid);
             return;
         }
+
         library = new Library(this);
-        library.detail(id, (book, error) -> {
-            String message = error == null ? "" : BookText.error(this, error, book != null);
-            if (book != null) {
-                if (!message.isEmpty()) message += "\n\n";
-                message += getString(R.string.card, book.title, BookText.authors(this, book),
-                        book.id, book.downloads);
-            }
-            card.setText(message);
-        });
+        library.detail(id, (book, error) -> card.setText(formatCard(book, error)));
+    }
+
+    private String formatCard(Book book, Library.Error error) {
+        String warning = error == null ? "" : BookText.error(this, error, book != null);
+        if (book == null) {
+            return warning;
+        }
+
+        String details = getString(R.string.card, book.title, BookText.authors(this, book),
+                book.id, book.downloads);
+        return warning.isEmpty() ? details : warning + "\n\n" + details;
     }
 
     @Override
