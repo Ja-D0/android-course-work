@@ -4,7 +4,7 @@
 
 | Визитка | Счётчик | Студенты | Заметки | Библиотека |
 |:---:|:---:|:---:|:---:|:---:|
-| [![Визитка](docs/screenshots/businesscard.png)](docs/screenshots/businesscard.png) | [![Счётчик](docs/screenshots/counter.png)](docs/screenshots/counter.png) | [![Студенты](docs/screenshots/students.png)](docs/screenshots/students.png) | [![Заметки](docs/screenshots/notes.png)](docs/screenshots/notes.png) | [![Библиотека](docs/screenshots/library.png)](docs/screenshots/library.png) |
+| [<img src="docs/screenshots/businesscard.png" width="160" alt="Визитка">](docs/screenshots/businesscard.png) | [<img src="docs/screenshots/counter.png" width="160" alt="Счётчик">](docs/screenshots/counter.png) | [<img src="docs/screenshots/students.png" width="160" alt="Студенты">](docs/screenshots/students.png) | [<img src="docs/screenshots/notes.png" width="160" alt="Заметки">](docs/screenshots/notes.png) | [<img src="docs/screenshots/library.png" width="160" alt="Библиотека">](docs/screenshots/library.png) |
 
 ## Лабораторные работы
 
@@ -86,6 +86,6 @@ adb shell am start -W -n ru.coursework.counter/.MainActivity
 
 | Каталог | Карточка книги | Избранное |
 |:---:|:---:|:---:|
-| [![Каталог](docs/screenshots/personal-catalog.png)](docs/screenshots/personal-catalog.png) | [![Карточка книги](docs/screenshots/personal-detail.png)](docs/screenshots/personal-detail.png) | [![Избранное](docs/screenshots/personal-favorites.png)](docs/screenshots/personal-favorites.png) |
+| [<img src="docs/screenshots/personal-catalog.png" width="160" alt="Каталог">](docs/screenshots/personal-catalog.png) | [<img src="docs/screenshots/personal-detail.png" width="160" alt="Карточка книги">](docs/screenshots/personal-detail.png) | [<img src="docs/screenshots/personal-favorites.png" width="160" alt="Избранное">](docs/screenshots/personal-favorites.png) |
 
 [Задание](https://github.com/akozadaev/java_course/blob/main/Java_mobile/presentations/final-assessment.md) · [Реализация и проверки](final-project/COMPLETED_WORK.md) · [Перед сдачей](final-project/NEED_CHEEK.md) · [Подготовка к защите](final-project/INFO_FOR_EXAM.md)
