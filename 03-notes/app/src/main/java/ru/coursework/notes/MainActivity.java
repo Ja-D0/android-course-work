@@ -18,6 +18,10 @@ import java.util.Date;
 import java.util.List;
 
 public class MainActivity extends ComponentActivity {
+    private static final String KEY_EDITED_ID = "editedId";
+    private static final String KEY_TITLE = "title";
+    private static final String KEY_BODY = "body";
+
     private final DateFormat dateFormat = DateFormat.getDateTimeInstance();
     private NoteStore store;
     private ListView list;
@@ -30,32 +34,45 @@ public class MainActivity extends ComponentActivity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         setContentView(R.layout.activity_main);
+
         store = new NoteStore(this);
         editorState = new ViewModelProvider(this).get(EditorState.class);
+
         list = findViewById(R.id.notes);
         list.setEmptyView(findViewById(R.id.empty));
+
         newestFirst = findViewById(R.id.newestFirst);
         newestFirst.setChecked(store.newestFirst());
         newestFirst.setOnCheckedChangeListener((button, checked) -> {
             store.setNewestFirst(checked);
             render(store.notes.getValue());
         });
+
         store.notes.observe(this, this::render);
         findViewById(R.id.add).setOnClickListener(v -> openEditor(0, "", ""));
-        if (state != null && state.containsKey("editedId")) {
-            openEditor(state.getLong("editedId"), state.getString("title"), state.getString("body"));
+
+        if (state != null && state.containsKey(KEY_EDITED_ID)) {
+            openEditor(state.getLong(KEY_EDITED_ID), state.getString(KEY_TITLE), state.getString(KEY_BODY));
         }
     }
 
     private void render(List<Note> notes) {
-        if (notes == null) return;
+        if (notes == null) {
+            return;
+        }
+
         List<Note> ordered = new ArrayList<>(notes);
-        if (!newestFirst.isChecked()) Collections.reverse(ordered);
+        if (!newestFirst.isChecked()) {
+            Collections.reverse(ordered);
+        }
+
         List<String> rows = new ArrayList<>();
         for (Note note : ordered) {
             String date = getString(R.string.created, dateFormat.format(new Date(note.createdAt)));
-            rows.add(note.title + "\n" + date + (note.body.isEmpty() ? "" : "\n" + note.body));
+            String body = note.body.isEmpty() ? "" : "\n" + note.body;
+            rows.add(note.title + "\n" + date + body);
         }
+
         list.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, rows));
         list.setOnItemClickListener((parent, view, position, id) -> {
             Note note = ordered.get(position);
@@ -65,33 +82,45 @@ public class MainActivity extends ComponentActivity {
 
     private void openEditor(long id, String title, String body) {
         editedId = id;
+        boolean isNewNote = id == 0;
         AlertDialog.Builder builder = new AlertDialog.Builder(this)
-                .setTitle(id == 0 ? R.string.add : R.string.edit)
+                .setTitle(isNewNote ? R.string.add : R.string.edit)
                 .setView(R.layout.editor)
                 .setPositiveButton(R.string.save, null)
                 .setNegativeButton(android.R.string.cancel, null);
-        if (id != 0) builder.setNeutralButton(R.string.delete, null);
+        if (!isNewNote) {
+            builder.setNeutralButton(R.string.delete, null);
+        }
         editor = builder.show();
+
         EditText titleField = editor.findViewById(R.id.title);
         EditText bodyField = editor.findViewById(R.id.body);
         titleField.setText(title);
         bodyField.setText(body);
-        editor.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-            String heading = titleField.getText().toString().trim();
-            if (heading.isEmpty()) {
-                titleField.setError(getString(R.string.required));
-                return;
-            }
-            editorState.pendingWrite = store.save(id, heading, bodyField.getText().toString());
-            awaitWrite();
-        });
-        if (id != 0) {
+
+        editor.getButton(AlertDialog.BUTTON_POSITIVE)
+                .setOnClickListener(v -> saveNote(id, titleField, bodyField));
+        if (!isNewNote) {
             editor.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(v -> {
                 editorState.pendingWrite = store.delete(id);
                 awaitWrite();
             });
         }
-        if (editorState.pendingWrite != null) awaitWrite();
+
+        if (editorState.pendingWrite != null) {
+            awaitWrite();
+        }
+    }
+
+    private void saveNote(long id, EditText titleField, EditText bodyField) {
+        String title = titleField.getText().toString().trim();
+        if (title.isEmpty()) {
+            titleField.setError(getString(R.string.required));
+            return;
+        }
+
+        editorState.pendingWrite = store.save(id, title, bodyField.getText().toString());
+        awaitWrite();
     }
 
     private void awaitWrite() {
@@ -123,9 +152,9 @@ public class MainActivity extends ComponentActivity {
         if (editor != null && editor.isShowing()) {
             EditText title = editor.findViewById(R.id.title);
             EditText body = editor.findViewById(R.id.body);
-            state.putLong("editedId", editedId);
-            state.putString("title", title.getText().toString());
-            state.putString("body", body.getText().toString());
+            state.putLong(KEY_EDITED_ID, editedId);
+            state.putString(KEY_TITLE, title.getText().toString());
+            state.putString(KEY_BODY, body.getText().toString());
         }
     }
 
