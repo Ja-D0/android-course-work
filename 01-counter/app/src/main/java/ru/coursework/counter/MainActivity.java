@@ -2,6 +2,7 @@ package ru.coursework.counter;
 
 import android.app.Activity;
 import android.os.Bundle;
+import android.util.TypedValue;
 import android.widget.TextView;
 
 public class MainActivity extends Activity {
@@ -31,8 +32,22 @@ public class MainActivity extends Activity {
     }
 
     private void render() {
-        countView.setText(String.valueOf(counter.value()));
-        statusView.setText(switch (counter.status()) {
+        String number = String.valueOf(counter.value());
+        Counter.Status status = counter.status();
+        countView.setText(number);
+        // Keep longer numbers inside the circle without changing the displayed value.
+        countView.setTextSize(TypedValue.COMPLEX_UNIT_PX,
+                getResources().getDimension(R.dimen.disc) * 0.9f / Math.max(2.5f, number.length()));
+        countView.setBackgroundResource(switch (status) {
+            case ZERO -> R.drawable.disc_zero;
+            case SMALL -> R.drawable.disc_small;
+            case LARGE -> R.drawable.disc_large;
+        });
+        int statusColor = getColor(status == Counter.Status.ZERO ? R.color.zero_text : R.color.accent);
+        statusView.setTextColor(statusColor);
+        countView.setTextColor(status == Counter.Status.LARGE ? getColor(android.R.color.white) : statusColor);
+
+        statusView.setText(switch (status) {
             case ZERO -> R.string.zero;
             case SMALL -> R.string.small;
             case LARGE -> R.string.large;
