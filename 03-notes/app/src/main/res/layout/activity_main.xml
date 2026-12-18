@@ -3,33 +3,61 @@
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:paddingStart="18dp"
+    android:paddingEnd="18dp"
+    android:paddingBottom="16dp">
 
     <CheckBox
         android:id="@+id/newestFirst"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:minHeight="48dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="9dp"
+        android:textSize="17sp"
+        android:fontFamily="sans-serif-medium"
+        android:textColor="@color/ink"
         android:text="@string/newest_first" />
 
-    <TextView
+    <FrameLayout
         android:id="@+id/empty"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:gravity="center"
-        android:text="@string/empty"
-        android:visibility="gone" />
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:drawableTop="@drawable/empty_notes"
+            android:drawablePadding="16dp"
+            android:gravity="center"
+            android:text="@string/empty"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:textColor="@color/ink" />
+    </FrameLayout>
 
     <ListView
         android:id="@+id/notes"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_weight="1"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="14dp"
+        android:listSelector="@android:color/transparent" />
 
     <Button
         android:id="@+id/add"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/add" />
+        android:layout_marginTop="12dp"
+        android:minHeight="56dp"
+        android:background="@drawable/action_background"
+        android:stateListAnimator="@null"
+        android:textColor="@android:color/white"
+        android:textSize="17sp"
+        android:textAllCaps="false"
+        android:text="@string/add_button" />
 </LinearLayout>

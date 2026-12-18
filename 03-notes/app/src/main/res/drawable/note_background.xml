@@ -1,0 +1,15 @@
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#20AE4517">
+    <item>
+        <shape>
+            <solid android:color="@android:color/white" />
+            <corners android:radius="18dp" />
+            <stroke android:width="1dp" android:color="#EBDFD2" />
+        </shape>
+    </item>
+    <item android:width="4dp" android:gravity="start|fill_vertical" android:top="20dp" android:bottom="20dp">
+        <shape>
+            <solid android:color="#EB924F" />
+            <corners android:radius="2dp" />
+        </shape>
+    </item>
+</ripple>

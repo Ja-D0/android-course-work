@@ -1,7 +1,13 @@
 package ru.coursework.notes;
 
 import android.app.AlertDialog;
+import android.graphics.Typeface;
 import android.os.Bundle;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.RelativeSizeSpan;
+import android.text.style.StyleSpan;
 import android.widget.ArrayAdapter;
 import android.widget.CheckBox;
 import android.widget.EditText;
@@ -66,18 +72,31 @@ public class MainActivity extends ComponentActivity {
             Collections.reverse(ordered);
         }
 
-        List<String> rows = new ArrayList<>();
+        List<CharSequence> rows = new ArrayList<>();
         for (Note note : ordered) {
-            String date = getString(R.string.created, dateFormat.format(new Date(note.createdAt)));
-            String body = note.body.isEmpty() ? "" : "\n" + note.body;
-            rows.add(note.title + "\n" + date + body);
+            rows.add(formatNote(note));
         }
 
-        list.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, rows));
+        list.setAdapter(new ArrayAdapter<>(this, R.layout.note_row, rows));
         list.setOnItemClickListener((parent, view, position, id) -> {
             Note note = ordered.get(position);
             openEditor(note.id, note.title, note.body);
         });
+    }
+
+    private CharSequence formatNote(Note note) {
+        String date = getString(R.string.created, dateFormat.format(new Date(note.createdAt)));
+        String body = note.body.isEmpty() ? "" : "\n" + note.body;
+        SpannableString row = new SpannableString(note.title + "\n" + date + body);
+        int titleEnd = note.title.length();
+        int dateStart = titleEnd + 1;
+        int dateEnd = dateStart + date.length();
+        int flags = Spanned.SPAN_EXCLUSIVE_EXCLUSIVE;
+        row.setSpan(new StyleSpan(Typeface.BOLD), 0, titleEnd, flags);
+        row.setSpan(new RelativeSizeSpan(1.25f), 0, titleEnd, flags);
+        row.setSpan(new RelativeSizeSpan(0.85f), dateStart, dateEnd, flags);
+        row.setSpan(new ForegroundColorSpan(getColor(R.color.date)), dateStart, dateEnd, flags);
+        return row;
     }
 
     private void openEditor(long id, String title, String body) {
@@ -101,6 +120,7 @@ public class MainActivity extends ComponentActivity {
         editor.getButton(AlertDialog.BUTTON_POSITIVE)
                 .setOnClickListener(v -> saveNote(id, titleField, bodyField));
         if (!isNewNote) {
+            editor.getButton(AlertDialog.BUTTON_NEUTRAL).setTextColor(getColor(R.color.delete));
             editor.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(v -> {
                 editorState.pendingWrite = store.delete(id);
                 awaitWrite();

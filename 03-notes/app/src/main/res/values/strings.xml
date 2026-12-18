@@ -3,6 +3,7 @@
     <string name="empty">Пока нет заметок</string>
     <string name="newest_first">Сначала новые</string>
     <string name="add">Добавить заметку</string>
+    <string name="add_button">＋  Добавить заметку</string>
     <string name="edit">Изменить заметку</string>
     <string name="title">Заголовок</string>
     <string name="body">Текст заметки</string>

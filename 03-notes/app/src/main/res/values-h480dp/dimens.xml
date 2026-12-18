@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="empty_image_height">155dp</dimen>
+    <dimen name="empty_image_width">184dp</dimen>
+</resources>

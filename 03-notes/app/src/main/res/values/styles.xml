@@ -1,0 +1,43 @@
+<resources>
+    <color name="paper">#FFFBF5</color>
+    <color name="ink">#1B2435</color>
+    <color name="accent">#AE4517</color>
+    <color name="date">#735D4D</color>
+    <color name="delete">#B32B2B</color>
+
+    <style name="NotesTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@color/paper</item>
+        <item name="android:alertDialogTheme">@style/NoteDialog</item>
+    </style>
+
+    <style name="NoteDialog" parent="android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/dialog_background</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:buttonBarButtonStyle">@style/DialogAction</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/SaveAction</item>
+    </style>
+
+    <style name="DialogAction" parent="android:style/Widget.Material.Button.Borderless">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingLeft">10dp</item>
+        <item name="android:paddingRight">10dp</item>
+    </style>
+
+    <style name="SaveAction" parent="DialogAction">
+        <item name="android:background">@drawable/action_background</item>
+        <item name="android:textColor">@android:color/white</item>
+    </style>
+
+    <style name="EditorField">
+        <item name="android:background">@drawable/field_background</item>
+        <item name="android:padding">14dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColorHint">@color/date</item>
+    </style>
+</resources>
