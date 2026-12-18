@@ -22,13 +22,15 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 
 public class MainActivity extends ComponentActivity {
     private static final String KEY_EDITED_ID = "editedId";
     private static final String KEY_TITLE = "title";
     private static final String KEY_BODY = "body";
 
-    private final DateFormat dateFormat = DateFormat.getDateTimeInstance();
+    private final DateFormat dateFormat = DateFormat.getDateTimeInstance(
+            DateFormat.DEFAULT, DateFormat.DEFAULT, Locale.forLanguageTag("ru-RU"));
     private NoteStore store;
     private ListView list;
     private CheckBox newestFirst;
@@ -106,7 +108,7 @@ public class MainActivity extends ComponentActivity {
                 .setTitle(isNewNote ? R.string.add : R.string.edit)
                 .setView(R.layout.editor)
                 .setPositiveButton(R.string.save, null)
-                .setNegativeButton(android.R.string.cancel, null);
+                .setNegativeButton(R.string.cancel, null);
         if (!isNewNote) {
             builder.setNeutralButton(R.string.delete, null);
         }
