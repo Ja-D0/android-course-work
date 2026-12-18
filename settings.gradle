@@ -25,3 +25,6 @@ include ':notes'
 project(':notes').projectDir = file('03-notes/app')
 include ':library'
 project(':library').projectDir = file('04-library/app')
+
+include ':personal-library'
+project(':personal-library').projectDir = file('final-project/app')
