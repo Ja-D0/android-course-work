@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Каталог книг</string>
+    <string name="details">Карточка книги</string>
+    <string name="query">Название или автор</string>
+    <string name="search">Найти</string>
+    <string name="required">Введите название или автора</string>
+    <string name="empty">Книги не найдены</string>
+    <string name="loading">Загрузка…</string>
+    <string name="network">Нет связи с каталогом.</string>
+    <string name="http_error">Сервер отклонил запрос.</string>
+    <string name="storage_error">Не удалось открыть кэш.</string>
+    <string name="invalid">Некорректные данные книги.</string>
+    <string name="cached">%1$s Показаны сохранённые данные.</string>
+    <string name="no_cache">%1$s Сохранённых данных нет.</string>
+    <string name="book">%1$s\n%2$s</string>
+    <string name="card">%1$s\n\n%2$s\n\nНомер в каталоге: %3$d\nСкачиваний: %4$d</string>
+    <string name="unknown">Автор неизвестен</string>
+</resources>
