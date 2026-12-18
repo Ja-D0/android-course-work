@@ -1,0 +1,39 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/interests_title"
+        android:textSize="17sp"
+        android:textColor="@color/text_primary"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:divider="@drawable/divider"
+        android:showDividers="middle">
+        <TextView
+            style="@style/Interest"
+            android:drawableStart="@drawable/ic_phone"
+            android:text="@string/android_interest" />
+        <TextView
+            style="@style/Interest"
+            android:drawableStart="@drawable/ic_web"
+            android:text="@string/web_interest" />
+        <TextView
+            style="@style/Interest"
+            android:drawableStart="@drawable/ic_layers"
+            android:text="@string/architecture_interest" />
+    </LinearLayout>
+    <Button
+        android:id="@+id/greetingButton"
+        style="@style/Action"
+        android:layout_marginTop="24dp"
+        android:drawableStart="@drawable/ic_chat"
+        android:text="@string/show_greeting" />
+</LinearLayout>

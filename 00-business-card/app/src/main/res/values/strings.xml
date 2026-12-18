@@ -4,11 +4,9 @@
     <string name="student_name">Чемерис Денис Андреевич</string>
     <string name="student_group">Группа ПИ-101</string>
     <string name="interests_title">Профессиональные интересы</string>
-    <string name="interests">
-        Разработка под Android;\n
-        Разработка WEB-приложений;\n
-        Проектирование архитектуры.\n
-    </string>
+    <string name="android_interest">Разработка под Андроид;</string>
+    <string name="web_interest">Разработка веб-приложений;</string>
+    <string name="architecture_interest">Проектирование архитектуры.</string>
     <string name="show_greeting">Показать приветствие</string>
     <string name="greeting">Привет от разработчика!</string>
 </resources>
