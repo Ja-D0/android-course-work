@@ -1,6 +1,5 @@
 package ru.coursework.library;
 
-import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -14,13 +13,9 @@ final class BookView {
 
     private BookView() {}
 
-    static void bind(View view, Book book) {
-        ImageView cover = view.findViewById(R.id.cover);
-        TextView title = view.findViewById(R.id.title);
-        TextView authors = view.findViewById(R.id.authors);
-
+    static void bind(ImageView cover, TextView title, TextView authors, Book book) {
         cover.setImageResource(COVERS[book.id % COVERS.length]);
         title.setText(book.title);
-        authors.setText(BookText.authors(view.getContext(), book));
+        authors.setText(BookText.authors(authors.getContext(), book));
     }
 }

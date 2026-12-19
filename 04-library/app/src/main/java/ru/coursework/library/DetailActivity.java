@@ -3,19 +3,21 @@ package ru.coursework.library;
 import android.app.Activity;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.TextView;
 
 import ru.coursework.library.data.Book;
 import ru.coursework.library.data.Library;
+import ru.coursework.library.databinding.ActivityDetailBinding;
 
 public class DetailActivity extends Activity {
     static final String ID = "book_id";
     private Library library;
+    private ActivityDetailBinding binding;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        setContentView(R.layout.activity_detail);
+        binding = ActivityDetailBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
         int id = getIntent().getIntExtra(ID, 0);
         if (id <= 0) {
             showWarning(getString(R.string.invalid));
@@ -27,10 +29,9 @@ public class DetailActivity extends Activity {
     }
 
     private void showWarning(String message) {
-        findViewById(R.id.loading).setVisibility(View.GONE);
-        TextView status = findViewById(R.id.status);
-        status.setText(message);
-        status.setVisibility(View.VISIBLE);
+        binding.loading.getRoot().setVisibility(View.GONE);
+        binding.status.setText(message);
+        binding.status.setVisibility(View.VISIBLE);
     }
 
     private void showBook(Book book, Library.Error error) {
@@ -39,14 +40,11 @@ public class DetailActivity extends Activity {
         }
         if (book == null) return;
 
-        findViewById(R.id.loading).setVisibility(View.GONE);
-        View card = findViewById(R.id.card);
-        BookView.bind(card, book);
-        TextView number = findViewById(R.id.number);
-        TextView downloads = findViewById(R.id.downloads);
-        number.setText(getString(R.string.number, book.id));
-        downloads.setText(getString(R.string.number, book.downloads));
-        card.setVisibility(View.VISIBLE);
+        binding.loading.getRoot().setVisibility(View.GONE);
+        BookView.bind(binding.cover, binding.title, binding.authors, book);
+        binding.number.setText(getString(R.string.number, book.id));
+        binding.downloads.setText(getString(R.string.number, book.downloads));
+        binding.card.setVisibility(View.VISIBLE);
     }
 
     @Override
