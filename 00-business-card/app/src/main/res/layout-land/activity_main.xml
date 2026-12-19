@@ -28,6 +28,6 @@
                 android:importantForAccessibility="no" />
             <include layout="@layout/identity" />
         </LinearLayout>
-        <include layout="@layout/interests" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.3" />
+        <include android:id="@+id/interests" layout="@layout/interests" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.3" />
     </LinearLayout>
 </ScrollView>

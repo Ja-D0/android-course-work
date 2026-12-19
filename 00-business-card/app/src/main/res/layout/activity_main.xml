@@ -30,6 +30,6 @@
                 android:importantForAccessibility="no" />
         </FrameLayout>
         <include layout="@layout/identity" />
-        <include layout="@layout/interests" />
+        <include android:id="@+id/interests" layout="@layout/interests" />
     </LinearLayout>
 </ScrollView>

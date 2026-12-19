@@ -8,11 +8,10 @@
 1. В app/src/main/AndroidManifest.xml фильтр MAIN и LAUNCHER делает MainActivity
    точкой входа из меню приложений. exported разрешает запуск из другого приложения, включая launcher.
 2. Система создаёт экземпляр и вызывает onCreate в java/ru/coursework/businesscard/MainActivity.java.
-   super.onCreate выполняет системную инициализацию. setContentView строит дерево View
-   из res/layout/activity_main.xml. До этого вызова искать кнопку в разметке рано.
+   super.onCreate выполняет системную инициализацию. ViewBinding генерирует ActivityMainBinding по разметке activity_main.xml. Метод inflate создаёт дерево элементов, а setContentView получает его корень через getRoot().
 3. Внутри ScrollView расположен LinearLayout. В портретной ориентации блоки идут друг под другом, в альбомной — рядом. TextView получают строки по ссылкам
    на res/values/strings.xml. Класс R содержит числовые идентификаторы, которые выдаёт сборка.
-4. findViewById находит greetingButton. Слушатель выполняется при нажатии в главном потоке.
+4. Обработчик назначается через binding.interests.greetingButton. Идентификатор interests у include даёт доступ к вложенной разметке в обеих ориентациях. Слушатель выполняется при нажатии в главном потоке.
    Toast.makeText получает контекст Activity, идентификатор строки и длительность.
    Вызов show передаёт уведомление системе. Отдельная навигация не нужна.
 
