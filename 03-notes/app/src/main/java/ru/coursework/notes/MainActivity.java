@@ -8,10 +8,8 @@ import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
 import android.text.style.RelativeSizeSpan;
 import android.text.style.StyleSpan;
+import android.view.LayoutInflater;
 import android.widget.ArrayAdapter;
-import android.widget.CheckBox;
-import android.widget.EditText;
-import android.widget.ListView;
 import android.widget.Toast;
 
 import androidx.activity.ComponentActivity;
@@ -24,6 +22,9 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
+import ru.coursework.notes.databinding.ActivityMainBinding;
+import ru.coursework.notes.databinding.EditorBinding;
+
 public class MainActivity extends ComponentActivity {
     private static final String KEY_EDITED_ID = "editedId";
     private static final String KEY_TITLE = "title";
@@ -32,32 +33,31 @@ public class MainActivity extends ComponentActivity {
     private final DateFormat dateFormat = DateFormat.getDateTimeInstance(
             DateFormat.DEFAULT, DateFormat.DEFAULT, Locale.forLanguageTag("ru-RU"));
     private NoteStore store;
-    private ListView list;
-    private CheckBox newestFirst;
+    private EditorBinding editorBinding;
     private AlertDialog editor;
     private long editedId;
     private EditorState editorState;
+    private ActivityMainBinding binding;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        setContentView(R.layout.activity_main);
+        binding = ActivityMainBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
         store = new NoteStore(this);
         editorState = new ViewModelProvider(this).get(EditorState.class);
 
-        list = findViewById(R.id.notes);
-        list.setEmptyView(findViewById(R.id.empty));
+        binding.notes.setEmptyView(binding.empty);
 
-        newestFirst = findViewById(R.id.newestFirst);
-        newestFirst.setChecked(store.newestFirst());
-        newestFirst.setOnCheckedChangeListener((button, checked) -> {
+        binding.newestFirst.setChecked(store.newestFirst());
+        binding.newestFirst.setOnCheckedChangeListener((button, checked) -> {
             store.setNewestFirst(checked);
             render(store.notes.getValue());
         });
 
         store.notes.observe(this, this::render);
-        findViewById(R.id.add).setOnClickListener(v -> openEditor(0, "", ""));
+        binding.add.setOnClickListener(v -> openEditor(0, "", ""));
 
         if (state != null && state.containsKey(KEY_EDITED_ID)) {
             openEditor(state.getLong(KEY_EDITED_ID), state.getString(KEY_TITLE), state.getString(KEY_BODY));
@@ -70,7 +70,7 @@ public class MainActivity extends ComponentActivity {
         }
 
         List<Note> ordered = new ArrayList<>(notes);
-        if (!newestFirst.isChecked()) {
+        if (!binding.newestFirst.isChecked()) {
             Collections.reverse(ordered);
         }
 
@@ -79,8 +79,8 @@ public class MainActivity extends ComponentActivity {
             rows.add(formatNote(note));
         }
 
-        list.setAdapter(new ArrayAdapter<>(this, R.layout.note_row, rows));
-        list.setOnItemClickListener((parent, view, position, id) -> {
+        binding.notes.setAdapter(new ArrayAdapter<>(this, R.layout.note_row, rows));
+        binding.notes.setOnItemClickListener((parent, view, position, id) -> {
             Note note = ordered.get(position);
             openEditor(note.id, note.title, note.body);
         });
@@ -104,9 +104,10 @@ public class MainActivity extends ComponentActivity {
     private void openEditor(long id, String title, String body) {
         editedId = id;
         boolean isNewNote = id == 0;
-        AlertDialog.Builder builder = new AlertDialog.Builder(this)
-                .setTitle(isNewNote ? R.string.add : R.string.edit)
-                .setView(R.layout.editor)
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        editorBinding = EditorBinding.inflate(LayoutInflater.from(builder.getContext()));
+        builder.setTitle(isNewNote ? R.string.add : R.string.edit)
+                .setView(editorBinding.getRoot())
                 .setPositiveButton(R.string.save, null)
                 .setNegativeButton(R.string.cancel, null);
         if (!isNewNote) {
@@ -114,13 +115,11 @@ public class MainActivity extends ComponentActivity {
         }
         editor = builder.show();
 
-        EditText titleField = editor.findViewById(R.id.title);
-        EditText bodyField = editor.findViewById(R.id.body);
-        titleField.setText(title);
-        bodyField.setText(body);
+        editorBinding.title.setText(title);
+        editorBinding.body.setText(body);
 
         editor.getButton(AlertDialog.BUTTON_POSITIVE)
-                .setOnClickListener(v -> saveNote(id, titleField, bodyField));
+                .setOnClickListener(v -> saveNote(id));
         if (!isNewNote) {
             editor.getButton(AlertDialog.BUTTON_NEUTRAL).setTextColor(getColor(R.color.delete));
             editor.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(v -> {
@@ -134,14 +133,14 @@ public class MainActivity extends ComponentActivity {
         }
     }
 
-    private void saveNote(long id, EditText titleField, EditText bodyField) {
-        String title = titleField.getText().toString().trim();
+    private void saveNote(long id) {
+        String title = editorBinding.title.getText().toString().trim();
         if (title.isEmpty()) {
-            titleField.setError(getString(R.string.required));
+            editorBinding.title.setError(getString(R.string.required));
             return;
         }
 
-        editorState.pendingWrite = store.save(id, title, bodyField.getText().toString());
+        editorState.pendingWrite = store.save(id, title, editorBinding.body.getText().toString());
         awaitWrite();
     }
 
@@ -161,8 +160,8 @@ public class MainActivity extends ComponentActivity {
 
     private void setEditorEnabled(boolean enabled) {
         editor.setCancelable(enabled);
-        editor.findViewById(R.id.title).setEnabled(enabled);
-        editor.findViewById(R.id.body).setEnabled(enabled);
+        editorBinding.title.setEnabled(enabled);
+        editorBinding.body.setEnabled(enabled);
         editor.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(enabled);
         editor.getButton(AlertDialog.BUTTON_NEGATIVE).setEnabled(enabled);
         if (editedId != 0) editor.getButton(AlertDialog.BUTTON_NEUTRAL).setEnabled(enabled);
@@ -172,11 +171,9 @@ public class MainActivity extends ComponentActivity {
     protected void onSaveInstanceState(Bundle state) {
         super.onSaveInstanceState(state);
         if (editor != null && editor.isShowing()) {
-            EditText title = editor.findViewById(R.id.title);
-            EditText body = editor.findViewById(R.id.body);
             state.putLong(KEY_EDITED_ID, editedId);
-            state.putString(KEY_TITLE, title.getText().toString());
-            state.putString(KEY_BODY, body.getText().toString());
+            state.putString(KEY_TITLE, editorBinding.title.getText().toString());
+            state.putString(KEY_BODY, editorBinding.body.getText().toString());
         }
     }
 
