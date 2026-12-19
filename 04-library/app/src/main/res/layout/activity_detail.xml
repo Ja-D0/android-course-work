@@ -13,7 +13,7 @@
 
         <TextView style="@style/PageTitle" android:text="@string/details"/>
 
-        <include layout="@layout/loading"/>
+        <include android:id="@+id/loading" layout="@layout/loading"/>
         <TextView android:id="@+id/status" style="@style/Notice"/>
 
         <LinearLayout
