@@ -5,7 +5,7 @@
 
 ## Как проходит событие
 
-1. В MainActivity.java метод onCreate вызывает setContentView. Два TextView показывают
+1. В MainActivity.java метод onCreate создаёт ActivityMainBinding и передаёт корень в setContentView. В обеих ориентациях binding.display содержит поля вывода, а binding.actions — кнопки. Два TextView показывают
    число и статус. Две кнопки передают события через setOnClickListener. При первом запуске
    Bundle отсутствует, поэтому конструктор Counter получает 0.
 2. Обработчик «Увеличить» вызывает Counter.increment и render. Обработчик «Уменьшить»

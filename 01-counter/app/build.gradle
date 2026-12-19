@@ -6,6 +6,10 @@ android {
     namespace 'ru.coursework.counter'
     compileSdk 35
 
+    buildFeatures {
+        viewBinding = true
+    }
+
     defaultConfig {
         applicationId 'ru.coursework.counter'
         minSdk 23
