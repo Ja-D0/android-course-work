@@ -4,9 +4,10 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.TextView;
 
 import java.util.Locale;
+
+import ru.coursework.students.databinding.ActivityDetailBinding;
 
 public class DetailActivity extends Activity {
     static final String EXTRA_NAME = "name";
@@ -34,19 +35,15 @@ public class DetailActivity extends Activity {
             return;
         }
 
-        setContentView(R.layout.activity_detail);
-        TextView title = findViewById(R.id.name);
-        TextView avatar = findViewById(R.id.initials);
-        TextView groupView = findViewById(R.id.group);
-        TextView emailView = findViewById(R.id.email);
-        TextView gradeView = findViewById(R.id.grade);
-        avatar.setText(StudentAdapter.initials(name));
-        title.setText(name);
-        groupView.setText(group);
-        emailView.setText(email);
+        ActivityDetailBinding binding = ActivityDetailBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+        binding.initials.setText(StudentAdapter.initials(name));
+        binding.name.setText(name);
+        binding.group.setText(group);
+        binding.email.setText(email);
         double grade = data.getDoubleExtra(EXTRA_GRADE, 0);
-        gradeView.setText(String.format(Locale.forLanguageTag("ru-RU"), getString(R.string.grade_value), grade));
-        findViewById(R.id.select).setOnClickListener(view -> {
+        binding.grade.setText(String.format(Locale.forLanguageTag("ru-RU"), getString(R.string.grade_value), grade));
+        binding.select.setOnClickListener(view -> {
             setResult(RESULT_OK, new Intent().putExtra(EXTRA_NAME, name));
             finish();
         });
