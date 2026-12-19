@@ -1,9 +1,7 @@
 package ru.coursework.personal;
 
 import android.view.LayoutInflater;
-import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.DiffUtil;
@@ -11,6 +9,7 @@ import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
 import ru.coursework.personal.data.Book;
+import ru.coursework.personal.databinding.BookRowBinding;
 
 final class BookAdapter extends ListAdapter<Book, BookAdapter.Row> {
     BookAdapter() {
@@ -32,27 +31,25 @@ final class BookAdapter extends ListAdapter<Book, BookAdapter.Row> {
     @NonNull
     @Override
     public Row onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.book_row, parent, false);
-        return new Row(view);
+        LayoutInflater inflater = LayoutInflater.from(parent.getContext());
+        return new Row(BookRowBinding.inflate(inflater, parent, false));
     }
 
     @Override
     public void onBindViewHolder(@NonNull Row row, int position) {
         Book book = getItem(position);
-        row.title.setText(book.title);
-        row.authors.setText(book.authors.isEmpty()
+        row.binding.title.setText(book.title);
+        row.binding.authors.setText(book.authors.isEmpty()
                 ? row.itemView.getContext().getString(R.string.unknown_author) : book.authors);
         row.itemView.setOnClickListener(view -> DetailActivity.open(view.getContext(), book));
     }
 
     static final class Row extends RecyclerView.ViewHolder {
-        final TextView title;
-        final TextView authors;
+        final BookRowBinding binding;
 
-        Row(View view) {
-            super(view);
-            title = view.findViewById(R.id.title);
-            authors = view.findViewById(R.id.authors);
+        Row(BookRowBinding binding) {
+            super(binding.getRoot());
+            this.binding = binding;
         }
     }
 }

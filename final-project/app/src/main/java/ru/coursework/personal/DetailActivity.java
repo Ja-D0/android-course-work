@@ -4,7 +4,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.ComponentActivity;
@@ -13,6 +12,7 @@ import androidx.lifecycle.LiveData;
 
 import ru.coursework.personal.data.Book;
 import ru.coursework.personal.data.Library;
+import ru.coursework.personal.databinding.ActivityDetailBinding;
 
 public class DetailActivity extends ComponentActivity {
     private static final String BOOK = "book";
@@ -30,20 +30,17 @@ public class DetailActivity extends ComponentActivity {
             return;
         }
 
-        setContentView(R.layout.activity_detail);
-        findViewById(R.id.back).setOnClickListener(view -> finish());
-        TextView title = findViewById(R.id.title);
-        TextView authors = findViewById(R.id.authors);
-        TextView downloads = findViewById(R.id.downloads);
-        title.setText(book.title);
-        authors.setText(book.authors.isEmpty() ? getString(R.string.unknown_author) : book.authors);
-        downloads.setText(getString(R.string.downloads, book.downloads));
-        setupFavorite(book);
+        ActivityDetailBinding binding = ActivityDetailBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+        binding.back.setOnClickListener(view -> finish());
+        binding.title.setText(book.title);
+        binding.authors.setText(book.authors.isEmpty() ? getString(R.string.unknown_author) : book.authors);
+        binding.downloads.setText(getString(R.string.downloads, book.downloads));
+        setupFavorite(book, binding.favorite);
     }
 
-    private void setupFavorite(Book book) {
+    private void setupFavorite(Book book, Button button) {
         Library library = new Library(this);
-        Button button = findViewById(R.id.favorite);
         library.isFavorite(book.id).observe(this, selected -> {
             button.setEnabled(true);
             button.setText(selected ? R.string.remove : R.string.add);
