@@ -26,11 +26,13 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
             <include
+                android:id="@+id/display"
                 layout="@layout/display"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1" />
             <include
+                android:id="@+id/actions"
                 layout="@layout/actions"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"

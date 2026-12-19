@@ -5,26 +5,26 @@ import android.os.Bundle;
 import android.util.TypedValue;
 import android.widget.TextView;
 
+import ru.coursework.counter.databinding.ActivityMainBinding;
+
 public class MainActivity extends Activity {
     private static final String KEY_COUNT = "count";
 
     private Counter counter;
-    private TextView countView;
-    private TextView statusView;
+    private ActivityMainBinding binding;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        setContentView(R.layout.activity_main);
+        binding = ActivityMainBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
         counter = new Counter(state == null ? 0 : state.getInt(KEY_COUNT));
-        countView = findViewById(R.id.count);
-        statusView = findViewById(R.id.status);
 
-        findViewById(R.id.increment).setOnClickListener(view -> {
+        binding.actions.increment.setOnClickListener(view -> {
             counter.increment();
             render();
         });
-        findViewById(R.id.decrement).setOnClickListener(view -> {
+        binding.actions.decrement.setOnClickListener(view -> {
             counter.decrement();
             render();
         });
@@ -34,6 +34,8 @@ public class MainActivity extends Activity {
     private void render() {
         String number = String.valueOf(counter.value());
         Counter.Status status = counter.status();
+        TextView countView = binding.display.count;
+        TextView statusView = binding.display.status;
         countView.setText(number);
         countView.setTextSize(TypedValue.COMPLEX_UNIT_PX,
                 getResources().getDimension(R.dimen.disc) * 0.9f / Math.max(2.5f, number.length()));
