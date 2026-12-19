@@ -2,14 +2,13 @@ package ru.coursework.students;
 
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
-import android.view.View;
-import android.widget.ImageView;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
+
+import ru.coursework.students.databinding.ItemStudentBinding;
 
 final class StudentAdapter extends RecyclerView.Adapter<StudentAdapter.Holder> {
     interface OnStudentClick {
@@ -47,7 +46,7 @@ final class StudentAdapter extends RecyclerView.Adapter<StudentAdapter.Holder> {
     @Override
     public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         LayoutInflater inflater = LayoutInflater.from(parent.getContext());
-        return new Holder(inflater.inflate(R.layout.item_student, parent, false));
+        return new Holder(ItemStudentBinding.inflate(inflater, parent, false));
     }
 
     @Override
@@ -56,13 +55,14 @@ final class StudentAdapter extends RecyclerView.Adapter<StudentAdapter.Holder> {
         int colorIndex = position % BACKGROUNDS.length;
         boolean selected = student.name.equals(selectedName);
         var context = holder.itemView.getContext();
-        holder.avatar.setText(initials(student.name));
-        holder.avatar.setBackgroundTintList(context.getColorStateList(BACKGROUNDS[colorIndex]));
-        holder.avatar.setTextColor(context.getColor(FOREGROUNDS[colorIndex]));
-        holder.name.setText(student.name);
-        holder.name.setTextColor(context.getColor(selected ? R.color.blue : R.color.ink));
-        holder.group.setText(student.group);
-        holder.arrow.setImageTintList(selected ? context.getColorStateList(R.color.blue) : null);
+        ItemStudentBinding binding = holder.binding;
+        binding.initials.setText(initials(student.name));
+        binding.initials.setBackgroundTintList(context.getColorStateList(BACKGROUNDS[colorIndex]));
+        binding.initials.setTextColor(context.getColor(FOREGROUNDS[colorIndex]));
+        binding.name.setText(student.name);
+        binding.name.setTextColor(context.getColor(selected ? R.color.blue : R.color.ink));
+        binding.group.setText(student.group);
+        binding.arrow.setImageTintList(selected ? context.getColorStateList(R.color.blue) : null);
         holder.itemView.setOnClickListener(view -> onClick.open(student));
     }
 
@@ -72,17 +72,11 @@ final class StudentAdapter extends RecyclerView.Adapter<StudentAdapter.Holder> {
     }
 
     static final class Holder extends RecyclerView.ViewHolder {
-        final TextView avatar;
-        final TextView name;
-        final TextView group;
-        final ImageView arrow;
+        final ItemStudentBinding binding;
 
-        Holder(View row) {
-            super(row);
-            avatar = row.findViewById(R.id.initials);
-            name = row.findViewById(R.id.name);
-            group = row.findViewById(R.id.group);
-            arrow = row.findViewById(R.id.arrow);
+        Holder(ItemStudentBinding binding) {
+            super(binding.getRoot());
+            this.binding = binding;
         }
     }
 }

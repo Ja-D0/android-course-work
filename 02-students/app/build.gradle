@@ -6,6 +6,10 @@ android {
     namespace 'ru.coursework.students'
     compileSdk 35
 
+    buildFeatures {
+        viewBinding = true
+    }
+
     defaultConfig {
         applicationId 'ru.coursework.students'
         minSdk 23

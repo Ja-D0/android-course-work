@@ -2,7 +2,6 @@ package ru.coursework.students;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.TextView;
 
 import androidx.activity.ComponentActivity;
 import androidx.activity.result.ActivityResultLauncher;
@@ -10,17 +9,19 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import ru.coursework.students.databinding.ActivityMainBinding;
+
 public class MainActivity extends ComponentActivity {
     private static final String KEY_SELECTION = "selection";
     private String selectedName;
-    private TextView selection;
     private StudentAdapter adapter;
+    private ActivityMainBinding binding;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        setContentView(R.layout.activity_main);
-        selection = findViewById(R.id.selection);
+        binding = ActivityMainBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
         ActivityResultLauncher<Intent> details = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(), result -> {
@@ -30,7 +31,7 @@ public class MainActivity extends ComponentActivity {
                     }
                 });
 
-        RecyclerView list = findViewById(R.id.students);
+        RecyclerView list = binding.students;
         list.setLayoutManager(new LinearLayoutManager(this));
         adapter = new StudentAdapter(Student.samples(),
                 student -> details.launch(DetailActivity.intent(this, student)));
@@ -44,11 +45,11 @@ public class MainActivity extends ComponentActivity {
         if (name != null && !name.trim().isEmpty()) {
             selectedName = name;
             adapter.highlightSelection(name);
-            selection.setBackgroundResource(R.drawable.badge);
-            selection.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_check, 0, 0, 0);
-            selection.setTextColor(getColor(R.color.blue));
-            selection.setTextSize(17);
-            selection.setText(getString(R.string.selected, name));
+            binding.selection.setBackgroundResource(R.drawable.badge);
+            binding.selection.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_check, 0, 0, 0);
+            binding.selection.setTextColor(getColor(R.color.blue));
+            binding.selection.setTextSize(17);
+            binding.selection.setText(getString(R.string.selected, name));
         }
     }
 
